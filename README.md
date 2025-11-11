@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Seesaw Simulation
 
 Pure JavaScript ile geliştirilmiş interaktif tahterevalli simülasyonu. Kullanıcılar tahterevalliye tıklayarak rastgele ağırlıklarda objeler bırakabilir ve gerçek fizik kurallarına göre tahterevallinin nasıl dengelendiğini gözlemleyebilir.
@@ -130,4 +131,3 @@ Bu proje, Insider için hazırlanmış bir teknik değerlendirme görevidir.
 ---
 
 **Not**: Bu simülasyon, gerçek fizik kurallarını basitleştirilmiş bir şekilde uygular. Eğitim ve demonstrasyon amaçlıdır.
-
