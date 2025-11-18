@@ -1,163 +1,149 @@
-<<<<<<< HEAD
-# Seesaw Simulation
+Seesaw Simulation
 
-Pure JavaScript ile geliştirilmiş interaktif tahterevalli simülasyonu. Kullanıcılar tahterevalliye tıklayarak rastgele ağırlıklarda objeler bırakabilir ve gerçek fizik kurallarına göre tahterevallinin nasıl dengelendiğini gözlemleyebilir.
+Bu proje, tamamen Pure JavaScript, HTML ve CSS kullanılarak geliştirilmiş interaktif bir tahterevalli simülasyonudur. Kullanıcı, tahtanın üzerine tıklayarak rastgele ağırlıklarda objeler bırakabilir ve tahterevallinin bu ağırlıklara nasıl tepki verdiğini gerçekçi bir şekilde gözlemleyebilir.
 
-## 🎯 Özellikler
+Özellikler
 
-- **İnteraktif Tıklama**: Tahterevalli tahtasına tıklayarak obje bırakma
-- **Rastgele Ağırlıklar**: Her obje 1-10 kg arası rastgele ağırlığa sahip
-- **Gerçek Fizik Hesaplamaları**: Torque (tork) hesaplamalarına dayalı denge sistemi
-- **Yumuşak Animasyonlar**: Easing fonksiyonları ile akıcı eğilme animasyonları
-- **Açı Limiti**: Maksimum ±30 derece eğim açısı
-- **Durum Saklama**: Local Storage ile sayfa yenilendiğinde durumun korunması
-- **Reset Butonu**: Tahterevalliyi sıfırlama özelliği
-- **Pause Butonu**: Animasyonu durdurma/devam ettirme özelliği
-- **Görsel Ağırlık Skalası**: Bir sonraki ağırlığın görsel olarak gösterilmesi
-- **Ses Efektleri**: Obje düşme, denge ve reset sesleri
-- **Canlı Güncellemeler**: Sol/sağ ağırlık, eğim açısı ve bir sonraki ağırlık gösterimi
-- **Event Log**: Bırakılan objelerin detaylı kaydı
+Tahterevalli üzerine tıklayarak obje bırakma
 
-## 🚀 Kullanım
+Her obje için 1–10 kg arasında rastgele ağırlık üretimi
 
-1. Projeyi klonlayın veya indirin
-2. `index.html` dosyasını bir web tarayıcısında açın
-3. Tahterevalli tahtasına tıklayarak objeler bırakın
-4. Tahterevallinin fizik kurallarına göre nasıl dengelendiğini gözlemleyin
+Tork (torque) hesaplamalarına dayalı denge sistemi
 
-## 📐 Teknik Detaylar
+Yumuşak eğim animasyonları
 
-### Fizik Hesaplamaları
+Maksimum ±30° açı sınırı
 
-Simülasyon, gerçek fizik kurallarına dayanmaktadır:
+LocalStorage ile veri kaydı (sayfa yenilense bile durum korunur)
 
-- **Torque (Tork) Hesaplama**: Her obje için `torque = weight × distance` formülü kullanılır
-- **Denge Hesaplama**: Sol ve sağ taraftaki toplam torklar karşılaştırılır
-- **Açı Hesaplama**: 
-  ```javascript
-  angle = max(-30, min(30, (rightTorque - leftTorque) / 10))
-  ```
+Reset ve Pause butonları
 
-### Teknoloji Stack
+Bir sonraki geleceğin ağırlığı için görsel gösterge
 
-- **HTML5**: Yapı ve içerik
-- **CSS3**: Stil ve animasyonlar
-- **Pure JavaScript**: Tüm mantık ve görselleştirme (Canvas API)
+Obje düşme ve denge ses efektleri
 
-### Mimari
+Gerçek zamanlı sol/sağ ağırlık, açı ve obje bilgisi
 
-Kod, `SeesawSimulation` sınıfı etrafında yapılandırılmıştır:
+Event log ile kaydedilen objelerin listesi
 
-- **Constructor**: Canvas ve UI elementlerinin başlatılması
-- **Event Listeners**: Tıklama ve reset butonu olayları
-- **Physics Methods**: Torque ve açı hesaplamaları
-- **Rendering Methods**: Canvas üzerinde çizim işlemleri
-- **State Management**: Local Storage ile durum yönetimi
+Kullanım
 
-## 🎨 Görsel Özellikler
+Projeyi indirin veya klonlayın.
 
-- **Responsive Tasarım**: Mobil ve masaüstü uyumlu
-- **Renk Kodlaması**: Objeler ağırlıklarına göre renklendirilmiş (turuncu: hafif, yeşil: ağır)
-- **Smooth Animations**: RequestAnimationFrame ile easing fonksiyonları kullanılarak akıcı animasyonlar
-- **Görsel Ağırlık Skalası**: Gradient renkli skala ile bir sonraki ağırlığın görsel gösterimi
-- **Modern UI**: Gradient arka plan ve kart tabanlı tasarım
-- **İnteraktif Butonlar**: Hover efektleri ve animasyonlu ikonlar
+index.html dosyasını tarayıcıda açın.
 
-## 📝 Geliştirme Notları
+Tahterevalli tahtasına tıklayarak objeleri yerleştirmeye başlayın.
 
-### Tasarım Kararları
+Ağırlıkların tahterevalliyi nasıl etkilediğini izleyin.
 
-1. **Canvas Kullanımı**: Görselleştirme için HTML5 Canvas API tercih edildi çünkü:
-   - Döndürme ve transformasyon işlemlerini kolaylaştırır
-   - Performanslı animasyonlar sağlar
-   - Pure JavaScript ile tam kontrol imkanı verir
+Teknik Detaylar
+Fizik Mantığı
 
-2. **Animasyon Yaklaşımı**: 
-   - Easing fonksiyonları (ease-out cubic) kullanılarak yumuşak geçişler sağlandı
-   - `requestAnimationFrame` ile 60 FPS animasyon hedeflendi
-   - Interpolation faktörü optimize edilerek daha akıcı animasyonlar elde edildi
+Simülasyon, basit ama mantıklı fizik hesaplamaları üzerine kuruludur:
 
-3. **State Management**:
-   - Local Storage kullanılarak kullanıcı deneyimi iyileştirildi
-   - Sayfa yenilendiğinde durum korunur (objeler, açı, event log)
+Tork hesaplama:
+torque = weight × distance
 
-4. **Ses Efektleri**:
-   - Web Audio API kullanılarak programatik ses efektleri oluşturuldu
-   - Obje ağırlığına göre farklı frekanslarda sesler üretildi
-   - Denge durumunda subtle ses efektleri eklendi
+Denge hesaplama:
+Sol ve sağ torkların farkına göre açı güncellenir.
 
-5. **Görsel Skala**:
-   - Bir sonraki ağırlığın görsel olarak gösterilmesi için gradient renkli skala eklendi
-   - Skala göstergesi smooth animasyonlarla hareket eder
+Açı formülü:
 
-### Sınırlamalar ve Trade-off'lar
+angle = Math.max(-30, Math.min(30, (rightTorque - leftTorque) / 10));
 
-1. **Açı Limiti**: ±30 derece limiti, gerçekçi bir tahterevalli davranışı için eklendi
-2. **Obje Boyutu**: Objelerin boyutu ağırlıklarına göre değişir (görsel geri bildirim için)
-3. **Tıklama Algılama**: Sadece plank üzerindeki tıklamalar algılanır (basitleştirme için)
+Kullanılan Teknolojiler
 
-## 🤖 AI Kullanımı
+HTML5 – Yapı
 
-Bu projede AI araçları yalnızca:
-- Syntax kontrolü
-- Kod formatı kontrolü
-- Hata ayıklama yardımı
+CSS3 – Stil ve animasyonlar
 
-için kullanılmıştır. Tüm mantık, algoritma ve implementasyon tamamen geliştirici tarafından yazılmıştır.
+JavaScript (Canvas API) – Çizim, fizik işlemleri, animasyon
 
-## 📋 Task Gereksinimleri
+Mimari Yapı
 
-### ✅ Core Logic
-- ✅ Seesaw plank 400px uzunluğunda
-- ✅ Pivot merkezde
-- ✅ Tıklama ile obje ekleme (1-10 kg rastgele)
-- ✅ Torque hesaplama: `torque = weight × distance`
-- ✅ Açı hesaplama: `angle = max(-30, min(30, (rightTorque - leftTorque) / 10))`
-- ✅ Local storage ile durum saklama
+Projenin ana mantığı SeesawSimulation sınıfında toplanmıştır:
 
-### ✅ Visualization
-- ✅ Pure JavaScript, HTML, CSS (framework yok)
-- ✅ Canvas ile görselleştirme
-- ✅ Seesaw plank, pivot, objeler görünüyor
-- ✅ Smooth tilt animasyonu
-- ✅ Sadece plank üzerinde tıklama algılama
+Başlatma işlemleri (canvas, UI elementleri)
 
-### ✅ Behavior
-- ✅ Objeler tıklanan yerde görünüyor
-- ✅ Her obje sonrası smooth rebalance
-- ✅ Sol/sağ toplam ağırlık gösterimi
-- ✅ Sürekli yanıt verme
+Tıklama event’leri
 
-### ✅ Bonus Features
-- ✅ Reset butonu
-- ✅ Pause butonu
-- ✅ Ağırlık göstergesi (weight scale)
-- ✅ Yumuşak animasyonlar
-- ✅ Ses efektleri
+Tork ve açı hesaplamaları
 
-## 📦 Dosya Yapısı
+Canvas çizim fonksiyonları
 
-```
+LocalStorage üzerinden durum kaydetme
+
+Görsel Detaylar
+
+Mobil ve masaüstü uyumlu tasarım
+
+Objeler ağırlıklarına göre renklendirilir
+
+Smooth animasyonlar (requestAnimationFrame)
+
+Bir sonraki ağırlık için gradient skala
+
+Modern, sade UI tasarımı
+
+Hover efektli butonlar
+
+Geliştirme Notları
+Neden Canvas?
+
+Döndürme ve animasyon işlemlerinde daha esnek bir yapı sağladığı için
+
+Performans açısından daha verimli olduğu için
+
+Pure JS ile tam kontrol sunması
+
+Animasyon
+
+60 FPS hedefi ile requestAnimationFrame kullanıldı
+
+Easing fonksiyonları sayesinde daha doğal hareket elde edildi
+
+LocalStorage
+
+Objeler, açı ve event log saklanır
+
+Sayfa yenilendiğinde kaldığı yerden devam eder
+
+Sesler
+
+Basit Web Audio API ile objenin ağırlığına göre farklı sesler üretildi
+
+Sınırlamalar
+
+Açı maksimum ±30° ile sınırlı
+
+Objelerin boyutu ağırlığa göre değişiyor (görsel geri bildirim için)
+
+Tıklama sadece plank üzerinde algılanıyor
+
+Gereksinimler
+
+Pure JavaScript (kütüphane yok)
+
+Canvas üzerinde tahterevalli çizimi
+
+Tork ve açı hesaplamaları
+
+Obje ekleme, liste gösterme
+
+Pause/Reset fonksiyonları
+
+Smooth tilt animasyonu
+
+Proje Yapısı
 seesaw-simulation/
-├── index.html      # Ana HTML dosyası
-├── styles.css      # Stil dosyası
-├── script.js       # JavaScript mantığı
-└── README.md       # Bu dosya
-```
+├── index.html
+├── styles.css
+├── script.js
+└── README.md
 
-## 🎬 Demo
+Demo
 
-Projeyi GitHub Pages üzerinden canlı olarak görüntüleyebilirsiniz:
-`https://[username].github.io/seesaw-simulation`
+GitHub Pages üzerinde yayınlayarak proje canlı olarak görüntülenebilir:
+https://github.com/berkhans/Project
 
-## 📄 Lisans
-
-Bu proje eğitim amaçlı geliştirilmiştir.
-
-## 👨‍💻 Geliştirici
-
-Bu proje, Insider için hazırlanmış bir teknik değerlendirme görevidir.
-
----
-
-**Not**: Bu simülasyon, gerçek fizik kurallarını basitleştirilmiş bir şekilde uygular. Eğitim ve demonstrasyon amaçlıdır.
+Bu projede AI araçları yalnızca: - Syntax kontrolü - Kod formatı kontrolü - Hata ayıklama yardımı için kullanılmıştır. Tüm mantık, algoritma ve implementasyon tamamen tarafımca yazılmıştır.
