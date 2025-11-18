@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 900px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.info-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.info-box:hover {
+    transform: translateY(-2px);
+}
+
+.info-label {
+    font-size: 0.85em;
+    color: #6c757d;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 1.5em;
+    color: #212529;
+    font-weight: bold;
+}
+
+.seesaw-container {
+    background: #f0f0f0;
+    border-radius: 15px;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#seesawCanvas {
+    cursor: crosshair;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.weight-scale {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.weight-scale h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.scale-container {
+    position: relative;
+    width: 100%;
+}
+
+.scale-bar {
+    position: relative;
+    height: 60px;
+    background: linear-gradient(to right, #ff6b6b 0%, #ffd93d 50%, #6bcf7f 100%);
+    border-radius: 30px;
+    border: 2px solid #dee2e6;
+}
+
+.scale-mark {
+    position: absolute;
+    top: -25px;
+    transform: translateX(-50%);
+    font-size: 0.75em;
+    font-weight: 600;
+    color: #495057;
+}
+
+.scale-indicator {
+    position: absolute;
+    top: -10px;
+    width: 20px;
+    height: 80px;
+    background: #212529;
+    border-radius: 10px;
+    transform: translateX(-50%);
+    transition: left 0.5s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.scale-indicator::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #212529;
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+}
+
+.reset-btn {
+    background: #4a90e2;
+}
+
+.reset-btn:hover {
+    background: #357abd;
+}
+
+.pause-btn {
+    background: #28a745;
+}
+
+.pause-btn:hover {
+    background: #218838;
+}
+
+.pause-btn.paused {
+    background: #ffc107;
+}
+
+.pause-btn.paused:hover {
+    background: #e0a800;
+}
+
+.reset-icon, .pause-icon {
+    font-size: 1.2em;
+}
+
+.reset-btn:hover .reset-icon {
+    transform: rotate(180deg);
+}
+
+.pause-btn:hover .pause-icon {
+    transform: scale(1.1);
+}
+
+.event-log {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.event-log h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+#logContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.log-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 6px;
+    border-left: 3px solid #8b4513;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.log-icon {
+    width: 8px;
+    height: 8px;
+    background: #8b4513;
+    border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+    .info-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+}
+
