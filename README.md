@@ -105,6 +105,36 @@ Bu projede AI araçları yalnızca:
 
 için kullanılmıştır. Tüm mantık, algoritma ve implementasyon tamamen geliştirici tarafından yazılmıştır.
 
+## 📋 Task Gereksinimleri
+
+### ✅ Core Logic
+- ✅ Seesaw plank 400px uzunluğunda
+- ✅ Pivot merkezde
+- ✅ Tıklama ile obje ekleme (1-10 kg rastgele)
+- ✅ Torque hesaplama: `torque = weight × distance`
+- ✅ Açı hesaplama: `angle = max(-30, min(30, (rightTorque - leftTorque) / 10))`
+- ✅ Local storage ile durum saklama
+
+### ✅ Visualization
+- ✅ Pure JavaScript, HTML, CSS (framework yok)
+- ✅ Canvas ile görselleştirme
+- ✅ Seesaw plank, pivot, objeler görünüyor
+- ✅ Smooth tilt animasyonu
+- ✅ Sadece plank üzerinde tıklama algılama
+
+### ✅ Behavior
+- ✅ Objeler tıklanan yerde görünüyor
+- ✅ Her obje sonrası smooth rebalance
+- ✅ Sol/sağ toplam ağırlık gösterimi
+- ✅ Sürekli yanıt verme
+
+### ✅ Bonus Features
+- ✅ Reset butonu
+- ✅ Pause butonu
+- ✅ Ağırlık göstergesi (weight scale)
+- ✅ Yumuşak animasyonlar
+- ✅ Ses efektleri
+
 ## 📦 Dosya Yapısı
 
 ```
